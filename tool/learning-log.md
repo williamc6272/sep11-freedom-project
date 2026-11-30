@@ -49,9 +49,18 @@
 * I also wonder if I can let users choose different sounds for their timer notifications.
 * Next I will experiment with the Howler.js code and test different audio features to see how they would work in my project.
 
-## Learning Log 2
+## Learning Log 4
 ### 11/30/26
-
+* Tested Howler.js in my own code instead of just reading the docs, creating a sound with new Howl() and loading an audio file through src.
+* Found that browsers block audio until the user interacts with the page, so I had to trigger sounds from a click rather than on page load.
+* Used onload and onloaderror callbacks to check whether the audio file actually loaded before trying to play it.
+* Tried fade() with fadeFrom: 0 to see if notification sounds could build up gradually, and confirmed it works.
+* Experienced that volume() and the volume property behave slightly differently, and that setting volume in options is easier for a single sound.
+* Learned that using an id with play(id) lets me control individual sounds when several are playing at once.
+* Learned that the play() method returns an ID, which I need to save if I want to stop or fade that specific sound later.
+* I wonder if I can store the returned sound ID so the same notification can be stopped when a timer is reset.
+*  I wonder if mobile browsers will allow the timer sound to play when the screen is locked.
+*  Next I will test new audios to see what I like best for my project
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
