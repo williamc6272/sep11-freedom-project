@@ -21,6 +21,7 @@ I have improved my research skills by exploring the Howler.js documentation and 
 ## Summary
 Overall, I learned skills that I can use for more than just this project. I got better at figuring things out on my own, researching things I don’t understand, and learning how to use new tools like Howler.js. I know I can use these skills in future projects, school, and everyday situations.
 
+https://developers.google.com/assistant/tools/sound-library/alarms
 [Next](entry02.md)
 
 [Home](../README.md)
