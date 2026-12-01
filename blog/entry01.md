@@ -9,13 +9,13 @@ var sound = new Howl({
   volume: 0.5
 });
 function fadeOut() {
-  sound.fade(sound.volume(), 20, 2000);
+  sound.fade(sound.volume(), 1, 2000);
 }
 
 function fadeIn() {
   sound.volume(0);
   sound.play();
-  sound.fade(0, 5, 2000);
+  sound.fade(0, 0.3, 2000);
 }
 
 </script>
