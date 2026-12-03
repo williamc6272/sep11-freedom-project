@@ -61,6 +61,10 @@
 * I wonder if I can store the returned sound ID so the same notification can be stopped when a timer is reset.
 *  I wonder if mobile browsers will allow the timer sound to play when the screen is locked.
 *  Next I will test new audios to see what I like best for my project
+
+## Learning Log 5
+### 12/7/26
+* 
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
