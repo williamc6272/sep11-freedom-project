@@ -54,10 +54,10 @@
 * Tested Howler.js in my own code instead of just reading the docs, creating a sound with new Howl() and loading an audio file through src.
 * Found that browsers block audio until the user interacts with the page, so I had to trigger sounds from a click rather than on page load.
 * Used onload and onloaderror callbacks to check whether the audio file actually loaded before trying to play it.
-* Tried fade() with fadeFrom: 0 to see if notification sounds could build up gradually, and confirmed it works.
-* Experienced that volume() and the volume property behave slightly differently, and that setting volume in options is easier for a single sound.
-* Learned that using an id with play(id) lets me control individual sounds when several are playing at once.
-* Learned that the play() method returns an ID, which I need to save if I want to stop or fade that specific sound later.
+* Tried `fade()` with `fadeFrom: 0` to see if notification sounds could build up gradually, and confirmed it works.
+* Experienced that `volume()` and the volume property behave slightly differently, and that setting volume in options is easier for a single sound.
+* Learned that using an id with `play(id)` lets me control individual sounds when several are playing at once.
+* Learned that the `play()` method returns an ID, which I need to save if I want to stop or fade that specific sound later.
 * I wonder if I can store the returned sound ID so the same notification can be stopped when a timer is reset.
 *  I wonder if mobile browsers will allow the timer sound to play when the screen is locked.
 *  Next I will test new audios to see what I like best for my project
@@ -68,6 +68,13 @@
 * Compared the alarm options to pick ones that felt calm but noticeable for a refresh reminder.
 * Used an audio sprite so one file holds multiple sounds, and played each section with sound.play('laser') instead of loading separate files.
 * Found that stop() alone cuts a sound off abruptly, so I used fade(1, 0, 500, id) before stopping for a smoother ending.
+* Confirmed that saving the ID returned by play() lets me fade or stop that exact sound when the timer resets, since every method takes an optional id.
+* Learned that duration(id) returns the length in seconds, and that passing an id gives the sprite's length instead of the whole file.
+* Tried html5: true and noticed it streams the audio instead of loading it fully, which may matter for longer files on mobile.
+* Learned that preload: false means I have to call load() myself, and that state() tells me whether a sound is unloaded, loading, or loaded.
+* I wonder if a short, soft sound works better than a loud one for a reminder that plays often.
+* I wonder if I can give users a small set of sounds to pick from using the sprite sections.
+Next I will test the lock-screen behavior on mobile and build a simple sound picker into my timer.
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
