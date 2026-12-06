@@ -64,7 +64,10 @@
 
 ## Learning Log 5
 ### 12/7/26
-* 
+* Used the Google Assistant sound library (https://developers.google.com/assistant/tools/sound-library/alarms) to preview and test different alarm sounds for my timer notification.
+* Compared the alarm options to pick ones that felt calm but noticeable for a refresh reminder.
+* Used an audio sprite so one file holds multiple sounds, and played each section with sound.play('laser') instead of loading separate files.
+* Found that stop() alone cuts a sound off abruptly, so I used fade(1, 0, 500, id) before stopping for a smoother ending.
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
