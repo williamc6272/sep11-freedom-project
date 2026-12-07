@@ -74,7 +74,7 @@
 * Learned that preload: false means I have to call load() myself, and that state() tells me whether a sound is unloaded, loading, or loaded.
 * I wonder if a short, soft sound works better than a loud one for a reminder that plays often.
 * I wonder if I can give users a small set of sounds to pick from using the sprite sections.
-Next I will test the lock-screen behavior on mobile and build a simple sound picker into my timer.
+* Next I will test the lock-screen behavior on mobile and build a simple sound picker into my timer.
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
