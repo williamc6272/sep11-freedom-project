@@ -70,11 +70,10 @@
 * Found that stop() alone cuts a sound off abruptly, so I used fade(1, 0, 500, id) before stopping for a smoother ending.
 * Confirmed that saving the ID returned by play() lets me fade or stop that exact sound when the timer resets, since every method takes an optional id.
 * Learned that duration(id) returns the length in seconds, and that passing an id gives the sprite's length instead of the whole file.
-* Tried html5: true and noticed it streams the audio instead of loading it fully, which may matter for longer files on mobile.
 * Learned that preload: false means I have to call load() myself, and that state() tells me whether a sound is unloaded, loading, or loaded.
 * I wonder if a short, soft sound works better than a loud one for a reminder that plays often.
 * I wonder if I can give users a small set of sounds to pick from using the sprite sections.
-* Next I will test the lock-screen behavior on mobile and build a simple sound picker into my timer.
+* Next I will test the lock screen behavior on mobile and build a simple sound picker into my timer.
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
