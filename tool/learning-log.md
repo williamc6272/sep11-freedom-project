@@ -74,6 +74,17 @@
 * I wonder if a short, soft sound works better than a loud one for a reminder that plays often.
 * I wonder if I can give users a small set of sounds to pick from using the sprite sections.
 * Next I will test the lock screen behavior on mobile and build a simple sound picker into my timer.
+
+## Learning Log 6
+### 12/14/36
+* Went back into the howler README for the global Howler object stuff I skipped the first time.
+* Found `Howler.usingWebAudio` tells you which engine is actually running — mine was true on desktop.
+* Learned that `html5: true` only keeps a pool of 10 audio elements, so extra sounds get cut off. Might explain a test sound I blamed the file for.
+* Found `onend` fires when a sound finishes on its own, unlike `onstop` when I stop it. Want to use it to clear my "ringing" state instead of guessing a timeout.
+* Found `onplayerror` for when the browser refuses playback — the silent failure I would have missed.
+* Tried `unload()` and confirmed `state()` goes back to unloaded.
+* I wonder if `onend` still fires when the tab is in the background.
+* Next I will check usingWebAudio on mobile and add `onend` to the timer.
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
