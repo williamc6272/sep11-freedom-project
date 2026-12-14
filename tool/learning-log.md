@@ -78,7 +78,7 @@
 ## Learning Log 6
 ### 12/14/36
 * Went back into the howler README for the global Howler object stuff I skipped the first time.
-* Found `Howler.usingWebAudio` tells you which engine is actually running — mine was true on desktop.
+* Found `Howler.usingWebAudio` tells you which engine is actually running mine was true on desktop.
 * Learned that `html5: true` only keeps a pool of 10 audio elements, so extra sounds get cut off. Might explain a test sound I blamed the file for.
 * Found `onend` fires when a sound finishes on its own, unlike `onstop` when I stop it. Want to use it to clear my "ringing" state instead of guessing a timeout.
 * Found `onplayerror` for when the browser refuses playback — the silent failure I would have missed.
