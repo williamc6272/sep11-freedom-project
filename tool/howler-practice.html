@@ -53,7 +53,7 @@ var sound = new Howl({
 // browsers block audio until the user clicks, so this only runs from a button
 function startAlarm() {
   sound.volume(0);
-  soundId = sound.play();   // save the id
+  var soundId = sound.play();   // save the id
   sound.fade(0, 0.5, 2000, soundId); // fade in, using that id
   show('playing');
 }
