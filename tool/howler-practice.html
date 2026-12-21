@@ -1,41 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Howler Practice</title>
+  <title>Howler Practice</title>
 </head>
 <body>
 
-
 <h1>Howler Practice</h1>
 
-
-<button onclick="sound.play()">Play</button>
+<button onclick="startAlarm()">Play</button>
 <button onclick="sound.pause()">Pause</button>
-<button onclick="sound.stop()">Stop</button>
+<button onclick="stopAlarm()">Stop</button>
 
+<p id="status">Status: ready</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
 
-
 <script>
+// status line so I can see what the sound is doing
+function show(msg) {
+  document.getElementById('status').textContent = 'Status: ' + msg;
+}
+
+// keep the id that play() gives back, so I can fade/stop that exact sound
+var soundId = null;
+
 var sound = new Howl({
   src: ['https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg'],
-  volume: 0.5
+  volume: 0.5,
+  loop: true,
+
+  // runs when the file actually loads
+  onload: function () {
+    show('loaded');
+  },
+
+  // runs if the file fails to load
+  onloaderror: function () {
+    show('load error');
+  },
+
+  // runs if the browser refuses to play
+  onplayerror: function () {
+    show('play blocked - click the page first');
+  },
+
+  // runs only if loop is false
+  onend: function () {
+    show('ended');
+  }
 });
-function fadeOut() {
-  sound.fade(sound.volume(), 0, 2000);
-}
 
-function fadeIn() {
+// browsers block audio until the user clicks, so this only runs from a button
+function startAlarm() {
   sound.volume(0);
-  sound.play();
-  sound.fade(0, 0.5, 2000);
+  soundId = sound.play();   // save the id
+  sound.fade(0, 0.5, 2000, soundId); // fade in, using that id
+  show('playing');
 }
 
+// fade down first, then stop, so it doesn't cut off abruptly
+function stopAlarm() {
+  sound.fade(sound.volume(), 0, 500, soundId);
+  setTimeout(function () {
+    sound.stop(soundId);
+    show('stopped');
+  }, 500);
+}
 </script>
-
 
 </body>
 </html>
-
-
