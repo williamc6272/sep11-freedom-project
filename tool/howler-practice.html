@@ -5,23 +5,29 @@
 </head>
 <body>
 
-
 <h1>Howler Practice</h1>
-
 
 <button onclick="sound.play()">Play</button>
 <button onclick="sound.pause()">Pause</button>
 <button onclick="sound.stop()">Stop</button>
+<button onclick="startAlarm()">Test Alarm</button>
 
+<div id="question" style="display:none">
+  <p id="problem"></p>
+  <input type="number" id="answer">
+  <button onclick="checkAnswer()">Submit</button>
+  <p id="message"></p>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
-
 
 <script>
 var sound = new Howl({
   src: ['https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg'],
-  volume: 0.5
+  volume: 0.5,
+  loop: true
 });
+
 function fadeOut() {
   sound.fade(sound.volume(), 0, 2000);
 }
@@ -32,8 +38,41 @@ function fadeIn() {
   sound.fade(0, 0.5, 2000);
 }
 
-</script>
+var answer = 0;
+var alarmOn = false;
 
+function startAlarm() {
+  alarmOn = true;
+  fadeIn();
+  document.getElementById("question").style.display = "block";
+  question();
+}
+
+function question() {
+  var a = Math.floor(Math.random() * 10) + 1;
+  var b = Math.floor(Math.random() * 10) + 1;
+  answer = a + b;
+  document.getElementById("problem").textContent = "What is " + a + " + " + b + "?";
+}
+
+function checkAnswer() {
+  var input = document.getElementById("answer").value;
+  if (parseInt(input) === answer) {
+    document.getElementById("message").textContent = "Correct!";
+    stopAlarm();
+  } else {
+    document.getElementById("message").textContent = "Try again.";
+    question();
+  }
+}
+
+function stopAlarm() {
+  sound.fade(sound.volume(), 0, 1000);
+  setTimeout(function () { sound.stop(); }, 1000);
+  alarmOn = false;
+  document.getElementById("question").style.display = "none";
+}
+</script>
 
 </body>
 </html>
