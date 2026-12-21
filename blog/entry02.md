@@ -1,5 +1,5 @@
 # Entry 2
-##### 12/20/26
+##### 12/21/26
 
 ## Content
 In Entry 1, my next step was to keep experimenting with Howler.js and find out what alarm audio I like best. This time I stopped just reading the [Howler.js documentation](https://github.com/goldfire/howler.js#documentation) and tested things in my own code. The first problem I hit was that the browser blocked my sound from playing when the page loaded. I learned that audio only plays after the user interacts with the page, so I had to start every sound from a click instead of on page load. That changed how I set up my [Howler Practice HTML](https://github.com/williamc6272/sep11-freedom-project/blob/main/tool/howler-practice.html), since my play button now does the work. Next I used the onload and onloaderror callbacks to check whether my audio file actually loaded before I tried to play it. This helped because I could see that the problem was playback, not a broken file. I used an [alarm clock](https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg) from the [Developer sound library](https://developers.google.com/assistant/tools/sound-library/alarms) provided by Google as my test sound.
