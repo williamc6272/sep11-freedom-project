@@ -22,5 +22,18 @@ sound.fade(0, 0.5, 2000, soundId);   // fade that specific sound
 ```
 I wonder if I can store that ID so the same notification can be stopped when a timer is reset, and whether mobile browsers will let the alarm play when the screen is locked. My next step is to test new audios to see what I like best for my project.
 
-### EDP
+## EDP
 I am still researching, but now I am testing instead of only reading. I explored playback in the Howler.js documentation, found that browsers block audio until a click, and tested callbacks, fading, and sound IDs in my Howler Practice HTML. I used alarm_clock.ogg from the Google sound library as my test sound. Next I will test more audios and then plan how the sound connects to my timer.
+
+## Skills
+#### Testing Instead of Assuming
+I learned that reading the docs was not enough, because the browser blocking audio was something I only found by running my own code. Outside of this project, this will help me check my work instead of trusting that it works.
+
+#### Debugging
+I used onload and onloaderror to figure out whether my sound loaded or failed, which helped me find the real problem. Outside of this project, this will help me track down bugs in other code.
+
+#### Research Skills
+I used the Howler.js documentation and the Google sound library to learn how fading, callbacks, and sound IDs work. Outside of this project, I can use this to teach myself new tools.
+
+## Summary
+I tested Howler.js in my own code and learned that browsers block audio until the user clicks, that callbacks tell me if a sound loaded, that fading works, and that play() returns an ID so I can control one sound at a time. My next step is to test different audios and pick the one I like best.
