@@ -15,3 +15,8 @@ var sound = new Howl({
 
 [Home](../README.md)
 ```
+I also tried fade() to see if my notification could build up gradually instead of blasting at full volume. It worked, and it made me think a soft sound is better for a reminder that plays often. Along the way I noticed that volume() and the volume property do not behave exactly the same, and that setting volume in the options is easier when there is only one sound. The most useful thing I learned was that play() returns an ID. If I save that ID, I can fade or stop that exact sound later, even when several sounds are playing at once.
+```
+var soundId = sound.play();          // save the id
+sound.fade(0, 0.5, 2000, soundId);   // fade that specific sound
+```
