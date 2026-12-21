@@ -20,3 +20,4 @@ I also tried fade() to see if my notification could build up gradually instead o
 var soundId = sound.play();          // save the id
 sound.fade(0, 0.5, 2000, soundId);   // fade that specific sound
 ```
+I wonder if I can store that ID so the same notification can be stopped when a timer is reset, and whether mobile browsers will let the alarm play when the screen is locked. My next step is to test new audios to see what I like best for my project.
